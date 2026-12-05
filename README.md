@@ -9,8 +9,8 @@ to serve local files with changes visible on refresh. Stop it with `make stop`.
 
 ## Production
 
-Coolify deploys `kriogenx0/tandava-site`, branch `main`, using `/Dockerfile` with
-build context `/`. Set Ports Exposes to `80` and leave Ports Mappings empty.
+Coolify deploys `kriogenx0/tandava-site`, branch `main`, using
+`/deploy/Dockerfile.coolify` (build-time variable `IMAGE_TAG`). Set Ports Exposes to `80` and leave Ports Mappings empty.
 The image includes an HTTP health check.
 
 Configure these application domains:
@@ -28,10 +28,14 @@ The shared proxy's Docker-provider constraint includes Tandava's application UUI
 `xo21thln4klu8n0zrnpctf5e`; its HTTP, ACME, and TLS fallback rules exclude both
 Tandava hostnames. Preserve these rules when editing the shared proxy.
 
-Coolify reads the repository through its GitHub App with Auto Deploy on, so
-every push to `main` builds and deploys. A failed build leaves the running
-container in place. CI (`.github/workflows/ci.yml`) builds the same image and
-checks the home page answers, but deploys don't wait for it.
+Nothing is built on the VPS. On `main`, CI (`.github/workflows/ci.yml`) builds
+`/Dockerfile`, checks the home page answers, pushes the image to
+`ghcr.io/kriogenx0/tandava-site/prod:sha-<commit>` (and `latest`), then its deploy job
+sets Coolify's build-time `IMAGE_TAG` to that tag and deploys. Coolify builds
+`deploy/Dockerfile.coolify`, which only pulls the image, and Auto Deploy is off.
+The deploy job needs the `COOLIFY_API_TOKEN` repo secret; without it the image
+is pushed and the deploy is skipped with a warning. A failed deploy leaves the
+running container in place.
 
 The former SSH/rsync/host Certbot deployment scripts are removed. The old host configuration is backed up at
 `/root/tandavacult-coolify-20261014/` for rollback.
