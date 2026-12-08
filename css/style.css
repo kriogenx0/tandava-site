@@ -411,6 +411,8 @@ ol, ul { padding: 0; list-style: none; }
 }
 .photo { position: relative; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); }
 .photo--wide { grid-column: span 2; aspect-ratio: auto; }
+/* A wide photo takes its height from the square tiles in its row, not from the image's own ratio. */
+.photo--wide img { position: absolute; inset: 0; }
 
 .photo img {
   width: 100%;
