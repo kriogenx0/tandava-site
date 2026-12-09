@@ -12,8 +12,9 @@ confirmation email, honeypot and IP blocking.
   `https://ironyoung.com/embed/subscribe/tandava?theme=dark` (the code from
   the Embed button on Promote > Subscribers, with `?theme=dark` for this
   site), plus a "How we use your email" link to `/privacy#newsletter`.
-- `css/style.css`: `.newsletter__frame` replaces the embed code's inline
-  style (no border, full width up to 600px). The height matches the form exactly
+- `css/style.css`: `.newsletter__frame` centers the embed, clips it to the
+  form's 10px corners and replaces the embed code's inline
+  style (no border, full width up to 560px). The height matches the form exactly
   (182px, 202px on phones) because the embed's page has an opaque
   background and can't resize its frame; a message that wraps to two lines
   on a phone is cut off at the bottom.

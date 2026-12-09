@@ -454,16 +454,21 @@ ol, ul { padding: 0; list-style: none; }
 
 /* ── Newsletter ── */
 
-/* Iron Young's signup embed. Its page has an opaque background and can't
-   size itself, so the frame matches the form's height exactly. */
+/* Iron Young's signup embed, centered under the label. Its page has an
+   opaque background and can't size itself, so the frame matches the form's
+   height exactly and clips to the form's 10px corners. */
 .newsletter__frame {
   display: block;
   width: 100%;
-  max-width: 600px;
+  max-width: 560px;
   height: 182px;
+  margin: 0 auto;
   border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  color-scheme: dark;
 }
-.newsletter__fine { margin-top: 12px; font-size: 13px; color: var(--dim); }
+.newsletter__fine { margin-top: 16px; font-size: 13px; color: var(--dim); text-align: center; }
 .newsletter__fine a { color: inherit; text-underline-offset: 4px; }
 .newsletter__fine a:hover { color: var(--text); }
 
