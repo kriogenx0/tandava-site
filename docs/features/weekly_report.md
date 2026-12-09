@@ -34,9 +34,9 @@ week before:
 | Name | Kind | Purpose |
 |---|---|---|
 | `UMAMI_USERNAME`, `UMAMI_PASSWORD` | Actions secret | Umami login that can view the tandavacult.com website |
-| `RESEND_API_KEY` | Actions secret | Resend key that can send from kriogenx.com |
+| `RESEND_API_KEY` | Actions secret | Resend key that can send from ironyoung.com |
 | `REPORT_TO` | Actions variable | Recipient address |
-| `REPORT_FROM` | Actions variable, optional | Sender; default `TANDAVA▼ Analytics <reports@kriogenx.com>` |
+| `REPORT_FROM` | Actions variable, optional | Sender; default `TANDAVA▼ Analytics <info@ironyoung.com>` |
 
 Placeholders are in `ops/.env.example`. Locally, `make report` prints the
 email (dry run) and `make report-test` runs the unit tests (`make test` and CI

@@ -29,7 +29,7 @@ UMAMI_URL = "https://analytics.homecloud.one"
 WEBSITE_ID = "4dd06e52-b9da-4bbc-9066-9fb3ba62e595"
 PREORDER_EVENT = "preorder-apple-music"
 TIMEZONE = ZoneInfo("America/Los_Angeles")
-DEFAULT_FROM = "TANDAVA▼ Analytics <reports@kriogenx.com>"
+DEFAULT_FROM = "TANDAVA▼ Analytics <info@ironyoung.com>"
 TOP_N = 5
 
 
