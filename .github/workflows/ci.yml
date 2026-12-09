@@ -27,6 +27,8 @@ jobs:
       tag: sha-${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
+      - name: Unit-test the weekly report script
+        run: python3 -m unittest discover ops
       - name: Build
         run: docker build -t tandava-site .
       - name: Serve and check

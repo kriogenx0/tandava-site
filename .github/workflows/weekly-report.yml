@@ -1,0 +1,43 @@
+name: Weekly report
+
+# Emails last week's tandavacult.com analytics (Umami) every Monday morning.
+# Self-hosted Umami has no scheduled email reports, so ops/weekly_report.py
+# reads its API and sends the summary through Resend. Run it by hand from the
+# Actions tab or `gh workflow run weekly-report.yml` (dry_run prints instead).
+
+on:
+  schedule:
+    # 16:00 UTC Monday: 8 AM Pacific in winter, 9 AM in summer.
+    - cron: '0 16 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the email instead of sending it
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Email the weekly analytics report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest discover ops
+      - name: Build and send
+        env:
+          UMAMI_USERNAME: ${{ secrets.UMAMI_USERNAME }}
+          UMAMI_PASSWORD: ${{ secrets.UMAMI_PASSWORD }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          REPORT_TO: ${{ vars.REPORT_TO }}
+          REPORT_FROM: ${{ vars.REPORT_FROM }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 ops/weekly_report.py

@@ -10,6 +10,13 @@ to serve local files with changes visible on refresh. Stop it with `make stop`.
 `make test` builds and serves the image and checks pages, redirects, the 404
 page, the sitemap and every link (`test/site.sh`; CI runs it before deploying).
 
+## Weekly analytics email
+
+`.github/workflows/weekly-report.yml` emails last week's Umami numbers every
+Monday through Resend (`ops/weekly_report.py`). It needs the repo secrets
+`UMAMI_USERNAME`, `UMAMI_PASSWORD` and `RESEND_API_KEY` and the variable
+`REPORT_TO`; see `docs/features/weekly_report.md`.
+
 ## Production
 
 Coolify deploys `kriogenx0/tandava-site`, branch `main`, using

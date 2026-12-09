@@ -2,7 +2,7 @@ IMAGE := tandava-site
 NAME  := tandava-site
 PORT  ?= 8080
 
-.PHONY: build run dev stop logs test rules rules-check
+.PHONY: build run dev stop logs test report report-test rules rules-check
 
 build:
 	docker build -t $(IMAGE) .
@@ -27,9 +27,18 @@ logs:
 # Build the image, serve it, and check pages, redirects, the 404 page, the
 # sitemap and every internal and outbound link (test/site.sh).
 # SKIP_OUTBOUND=1 skips the outbound links when offline.
-test: run
+test: report-test run
 	@for i in $$(seq 1 20); do curl -fsS -o /dev/null http://localhost:$(PORT)/ && break; sleep 1; done
 	@test/site.sh http://localhost:$(PORT); code=$$?; $(MAKE) -s stop; exit $$code
+
+# Weekly analytics email (ops/weekly_report.py; the Weekly report workflow
+# sends it every Monday). `make report` prints it without sending; it needs
+# UMAMI_USERNAME and UMAMI_PASSWORD in the environment (see ops/.env.example).
+report-test:
+	python3 -m unittest discover ops
+
+report:
+	DRY_RUN=1 python3 ops/weekly_report.py
 
 ##@ Agent rules
 
