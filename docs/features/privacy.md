@@ -23,7 +23,7 @@ page footer links to it, and so do the privacy and 404 pages.
 
 - It's `noindex, follow`, so it isn't in `sitemap.xml`, but it has a
   canonical URL and its own Open Graph tags. It loads Umami but not
-  `js/main.js` (no stars, countdown or lightbox).
+  `js/main.js` (no stars or countdown).
 - It shares the site's stylesheet (`.page` styles in `css/style.css`) and a
   simple header with the TANDAVA▼ mark linking home.
 - Keep it true: if analytics, embeds or hosting change, update this page.

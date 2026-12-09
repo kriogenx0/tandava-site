@@ -130,24 +130,6 @@
   toggle.addEventListener('click', () => setMenu(!links.classList.contains('is-open')));
   links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 
-  /* ── Photo lightbox ── */
-
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = lightbox.querySelector('img');
-  const lightboxCaption = lightbox.querySelector('p');
-
-  document.querySelector('.photos').addEventListener('click', (e) => {
-    const img = e.target.closest('.photo img');
-    if (!img) return;
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt;
-    lightboxCaption.textContent = img.closest('.photo').querySelector('figcaption')?.textContent ?? '';
-    lightbox.showModal();
-  });
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox || e.target.closest('.lightbox__close')) lightbox.close();
-  });
-
   /* ── Release countdown ──
      Ticks down to the album's release time. Once it passes, the clock is
      hidden, the label says "Out now" and the pre-order buttons say "Listen". */
