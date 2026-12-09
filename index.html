@@ -91,9 +91,21 @@
       <h1 class="hero__name">Tandava</h1>
       <p class="hero__tag">Create <span aria-hidden="true">/</span> Destroy</p>
       <p class="hero__meta">Post-hardcore &middot; San Francisco, California</p>
+      <!-- Release countdown. js/main.js counts down to data-release (Apple
+           Music's release time, midnight Pacific) and, once it passes, hides
+           the clock and switches the pre-order buttons to "Listen". -->
+      <div class="countdown" data-release="2026-12-11T08:00:00Z">
+        <p class="countdown__label">What We've Become &middot; Out <time datetime="2026-12-11">December 11, 2026</time></p>
+        <ol class="countdown__clock" role="timer" aria-label="Time until release" hidden>
+          <li><span class="countdown__num" data-unit="days">0</span><span class="countdown__unit">Days</span></li>
+          <li><span class="countdown__num" data-unit="hours">00</span><span class="countdown__unit">Hours</span></li>
+          <li><span class="countdown__num" data-unit="minutes">00</span><span class="countdown__unit">Min</span></li>
+          <li><span class="countdown__num" data-unit="seconds">00</span><span class="countdown__unit">Sec</span></li>
+        </ol>
+      </div>
       <div class="hero__actions">
-        <a class="btn btn--solid" href="#music">Listen</a>
-        <a class="btn" href="#news">New album</a>
+        <a class="btn btn--solid" data-preorder href="https://music.apple.com/us/album/what-weve-become/6843705940" target="_blank" rel="noopener">Pre-order on Apple Music</a>
+        <a class="btn" href="#music">Listen</a>
       </div>
       <a class="hero__down" href="#news" aria-label="Scroll to news">
         <svg class="tri tri--down" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z"/></svg>
@@ -115,7 +127,10 @@
           <p>We've spent a long time building these songs up and tearing them back down. What's left is the heaviest, quietest, most honest thing the four of us have made.</p>
           <p>Title, artwork and a release date are next. Until then, turn the old one up — and follow us on Bandcamp so you hear the first song before anyone else.</p>
           <p class="post__sign">— Martyna, Alex, Kevin, Mikey</p>
-          <a class="btn" href="https://tandavacult.bandcamp.com/follow_me" target="_blank" rel="noopener">Follow on Bandcamp</a>
+          <div class="post__actions">
+            <a class="btn btn--solid" data-preorder href="https://music.apple.com/us/album/what-weve-become/6843705940" target="_blank" rel="noopener">Pre-order on Apple Music</a>
+            <a class="btn" href="https://tandavacult.bandcamp.com/follow_me" target="_blank" rel="noopener">Follow on Bandcamp</a>
+          </div>
         </div>
       </article>
     </section>

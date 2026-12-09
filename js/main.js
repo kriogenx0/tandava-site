@@ -148,5 +148,41 @@
     if (e.target === lightbox || e.target.closest('.lightbox__close')) lightbox.close();
   });
 
+  /* ── Release countdown ──
+     Ticks down to the album's release time. Once it passes, the clock is
+     hidden, the label says "Out now" and the pre-order buttons say "Listen". */
+
+  const countdown = document.querySelector('.countdown');
+  if (countdown) {
+    const release = Date.parse(countdown.dataset.release);
+    const clock = countdown.querySelector('.countdown__clock');
+    const label = countdown.querySelector('.countdown__label');
+    const nums = {};
+    clock.querySelectorAll('[data-unit]').forEach((el) => { nums[el.dataset.unit] = el; });
+    const pad = (n) => String(n).padStart(2, '0');
+    let timer = 0;
+
+    const tick = () => {
+      const left = Math.max(0, Math.floor((release - Date.now()) / 1000));
+      if (left === 0) {
+        clearInterval(timer);
+        clock.hidden = true;
+        label.textContent = "What We've Become \u00b7 Out now";
+        document.querySelectorAll('[data-preorder]').forEach((a) => { a.textContent = 'Listen on Apple Music'; });
+        return;
+      }
+      nums.days.textContent = Math.floor(left / 86400);
+      nums.hours.textContent = pad(Math.floor(left / 3600) % 24);
+      nums.minutes.textContent = pad(Math.floor(left / 60) % 60);
+      nums.seconds.textContent = pad(left % 60);
+      clock.hidden = false;
+    };
+
+    if (!Number.isNaN(release)) {
+      tick();
+      if (Date.now() < release) timer = setInterval(tick, 1000);
+    }
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

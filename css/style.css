@@ -227,12 +227,45 @@ ol, ul { padding: 0; list-style: none; }
   color: var(--dim);
 }
 
+/* ── Release countdown ── */
+.countdown { margin-top: clamp(36px, 6vh, 56px); }
+.countdown__label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--text);
+}
+.countdown__clock {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 36px);
+  margin-top: 18px;
+}
+.countdown__clock[hidden] { display: none; }
+.countdown__clock li { display: flex; flex-direction: column; align-items: center; min-width: 3ch; }
+.countdown__num {
+  font: 400 clamp(1.8rem, 7vw, 3rem)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+.countdown__unit {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  text-transform: uppercase;
+  color: var(--dim);
+  user-select: none;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  margin-top: clamp(36px, 6vh, 56px);
+  margin-top: clamp(28px, 5vh, 44px);
 }
 
 .hero__down {
@@ -310,7 +343,7 @@ ol, ul { padding: 0; list-style: none; }
 }
 
 .post__sign { font-family: var(--serif); font-style: italic; color: var(--text); }
-.post .btn { margin-top: 32px; }
+.post__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 
 /* ── Release ── */
 
