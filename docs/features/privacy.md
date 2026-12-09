@@ -5,10 +5,15 @@ page footer links to it, and so do the privacy and 404 pages.
 
 ## What it says
 
-- The site sets no cookies, shows no ads, doesn't track across sites and asks
-  for no personal details.
+- The site sets no cookies, shows no ads and doesn't track across sites. The
+  only personal detail it asks for is an email address, for the newsletter.
+- Newsletter addresses are kept in Resend, used only for band news, never
+  shared or sold; every email can unsubscribe and people can ask for deletion
+  (see [newsletter.md](newsletter.md)). `/privacy#newsletter` is linked from
+  the signup form.
 - Visits are counted with the self-hosted, cookie-free Umami (see
-  [analytics.md](analytics.md)), including pre-order button clicks.
+  [analytics.md](analytics.md)), including pre-order button clicks and
+  newsletter signups.
 - The server keeps short-lived request logs, including IP addresses.
 - The Bandcamp player and the Apple Music, Bandcamp and Instagram links fall
   under those services' own policies.

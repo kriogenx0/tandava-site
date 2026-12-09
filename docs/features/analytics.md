@@ -12,6 +12,10 @@ the site needs no cookie banner.
   `location` set to `hero` or `news` to tell the two buttons apart. Umami's
   `data-umami-event` attributes send it; there is no custom JavaScript.
 
+- **Newsletter signups:** event `newsletter-signup`, sent by `js/main.js`
+  after a successful signup (see [newsletter.md](newsletter.md)). The address
+  is never sent to Umami.
+
 ## Where it lives
 
 - `index.html`: the Umami `<script>` in `<head>` (website ID

@@ -184,5 +184,49 @@
     }
   }
 
+  /* ── Newsletter signup ──
+     Posts the address to /api/subscribe (deploy/subscribe.js) and shows the
+     answer under the form. */
+
+  const signup = document.querySelector('.newsletter__form');
+  if (signup) {
+    const input = signup.elements.email;
+    const button = signup.querySelector('.newsletter__submit');
+    const status = document.querySelector('.newsletter__status');
+    const show = (message, isError) => {
+      status.textContent = message;
+      status.classList.toggle('is-error', isError);
+      input.setAttribute('aria-invalid', String(isError));
+    };
+
+    signup.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!input.checkValidity() || !input.value.trim()) {
+        show('Enter a valid email address.', true);
+        input.focus();
+        return;
+      }
+      button.disabled = true;
+      show('Joining…', false);
+      try {
+        const res = await fetch(signup.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: input.value, website: signup.elements.website.value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 429) throw new Error('Too many tries. Please wait a minute and try again.');
+        if (!res.ok) throw new Error(data.message || "Couldn't sign you up just now. Please try again.");
+        show(data.message || "You're on the list.", false);
+        signup.reset();
+        window.umami?.track('newsletter-signup');
+      } catch (err) {
+        show(err instanceof TypeError ? "Couldn't reach the site. Check your connection and try again." : err.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

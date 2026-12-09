@@ -1,6 +1,11 @@
 FROM nginx:1.27-alpine
 
+COPY deploy/nginx-main.conf /etc/nginx/nginx.conf
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+# Newsletter signup handler and the DNS resolver it needs (deploy/subscribe.js).
+COPY deploy/subscribe.js /etc/nginx/njs/subscribe.js
+COPY deploy/resolver.conf.template /etc/nginx/templates/resolver.conf.template
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 
 COPY index.html privacy.html 404.html robots.txt llms.txt sitemap.xml manifest.json /usr/share/nginx/html/
 # Browsers and crawlers ask for /favicon.ico at the root.
