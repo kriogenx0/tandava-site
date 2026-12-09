@@ -1,5 +1,7 @@
 FROM nginx:1.27-alpine
 
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+
 COPY index.html robots.txt sitemap.xml manifest.json /usr/share/nginx/html/
 # Browsers and crawlers ask for /favicon.ico at the root.
 COPY assets/favicon.ico /usr/share/nginx/html/

@@ -1,6 +1,7 @@
 # Tandava Cult
 
-Static band website served by nginx in Docker.
+Static band website served by nginx in Docker. The nginx site config is
+`deploy/nginx.conf` (www-to-bare redirect, gzip, cache headers).
 
 ## Local development
 

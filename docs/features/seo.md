@@ -7,8 +7,13 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
 
 - **Search:** `<title>`, meta description, `robots` meta, canonical URL
   (`https://tandavacult.com/`), `robots.txt` (allows everything, points to the
-  sitemap) and `sitemap.xml` (the one page).
-- **Structured data:** a JSON-LD `MusicGroup` in `index.html` with the members,
+  sitemap) and `sitemap.xml` (the one page, with the band photo and album
+  cover as image entries).
+- **Server (`deploy/nginx.conf`):** `www.tandavacult.com` answers with a 301
+  to the bare domain so search engines see one host; gzip for HTML, CSS, JS,
+  JSON, SVG and XML; `Cache-Control: no-cache` on the page, one day on CSS/JS
+  and a week on images and icons (filenames aren't fingerprinted).
+- **Structured data:** a JSON-LD `WebSite` and a `MusicGroup` in `index.html` with the members,
   genre, home city, Bandcamp and Instagram links, and the `MusicAlbum`
   *What We've Become* (out 2026-12-11 on Apple Music, with a `PreOrder` offer
   that starts at the release time; its Bandcamp page is a `sameAs` link). The
@@ -38,6 +43,12 @@ URLs, the domain and filenames keep the plain spelling.
 - To change the share image, replace `assets/og-image.jpg` with another
   1200x630 JPEG and update `og:image:alt` / `twitter:image:alt`.
 
+## Known limits
+
+- `http://` to `https://` is a 307 from Coolify's shared Traefik proxy, not a
+  301; changing it means editing the shared proxy, so it's left alone.
+- No X/Twitter account, so there's no `twitter:site`.
+
 ## Tests
 
 No automated tests (static site; CI smoke-tests the image). Checked by building
@@ -51,4 +62,5 @@ requests, no horizontal scroll. Not checked against live preview scrapers
 
 - Implemented 2026-12-09: share image, Open Graph and Twitter tags, the 2026
   album in the JSON-LD, the favicon set and manifest, sitemap date, and the
-  "TANDAVA▼" name everywhere.
+  "TANDAVA▼" name everywhere, the nginx config (www redirect, gzip,
+  caching), sitemap images and the `WebSite` schema.
