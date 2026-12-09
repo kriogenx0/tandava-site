@@ -7,7 +7,7 @@
   --line: rgba(255, 255, 255, 0.13);
   --line-strong: rgba(255, 255, 255, 0.32);
   --text: #a9a8a4;
-  --dim: #6d6c6a;
+  --dim: #7a7977; /* 4.6:1 on --bg, the WCAG AA minimum for small text */
   --white: #f1f0ec;
 
   --serif: "Libre Baskerville", Baskerville, "Times New Roman", serif;
