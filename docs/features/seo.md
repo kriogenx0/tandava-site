@@ -28,7 +28,7 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
   loading (none are on the first screen).
 - **Structured data:** a JSON-LD `WebSite`, a `MusicEvent` per show (see
   [shows.md](shows.md)) and a `MusicGroup` in `index.html` with the members,
-  genre, home city, Bandcamp and Instagram links, and the `MusicAlbum`
+  genre, home city, Bandcamp, Instagram and TikTok links, and the `MusicAlbum`
   *What We've Become* (out 2026-12-11 on Apple Music, with a `PreOrder` offer
   that starts at the release time; its Bandcamp page
   `/album/what-weve-become-2` is a `sameAs` link, and its tracks include
