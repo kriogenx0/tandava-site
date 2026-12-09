@@ -398,6 +398,15 @@ ol, ul { padding: 0; list-style: none; }
 }
 .tracks__time { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--dim); }
 
+.release__now {
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.release__now em { font-style: normal; color: var(--white); }
+.release__now + .release__player { margin: 14px 0 28px; }
+
 .release__player {
   display: block;
   width: 100%;

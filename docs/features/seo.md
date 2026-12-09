@@ -16,8 +16,10 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
 - **Structured data:** a JSON-LD `WebSite` and a `MusicGroup` in `index.html` with the members,
   genre, home city, Bandcamp and Instagram links, and the `MusicAlbum`
   *What We've Become* (out 2026-12-11 on Apple Music, with a `PreOrder` offer
-  that starts at the release time; its Bandcamp page is a `sameAs` link). The
-  Bandcamp listing's "May 2017" date is wrong and isn't used anywhere.
+  that starts at the release time; its Bandcamp page
+  `/album/what-weve-become-2` is a `sameAs` link, and its tracks include
+  *Featherwolf* with its Bandcamp URL). The old `/album/what-weve-become`
+  listing with the wrong "May 2017" date is gone from Bandcamp (404).
 - **Link previews:** Open Graph and Twitter card tags. The share image is
   `assets/og-image.jpg`, a 1200x630 crop of the band photo
   (`assets/photos/band-stone-wall.jpg`), so `summary_large_image` cards show it
