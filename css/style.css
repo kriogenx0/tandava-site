@@ -315,6 +315,11 @@ ol, ul { padding: 0; list-style: none; }
   stroke-linejoin: round;
 }
 .post__art svg path { vector-effect: non-scaling-stroke; }
+.post__art img {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+}
 .post__art span {
   position: absolute;
   bottom: 22px;
