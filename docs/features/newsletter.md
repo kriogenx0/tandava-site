@@ -76,5 +76,6 @@ scroll, 44px-tall controls, no console errors.
 
 ## History
 
-- Implemented 2026-12-09. Not deployed until main is pushed and the two
-  Coolify variables are set.
+- Implemented and deployed 2026-12-09 (main 81d9645). Coolify variables set
+  the same day; a live signup on tandavacult.com reached the segment (test
+  contact deleted).
