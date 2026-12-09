@@ -11,7 +11,7 @@ Standard library only, so the workflow needs no install step.
 Environment:
   UMAMI_USERNAME, UMAMI_PASSWORD  Umami login with view access to the site
   RESEND_API_KEY                  Resend key allowed to send from REPORT_FROM's domain
-  REPORT_TO                       recipient address
+  REPORT_TO                       recipient address, or several separated by commas
   REPORT_FROM                     optional sender (default below)
   DRY_RUN=1                       print the email instead of sending it
 """
@@ -162,10 +162,15 @@ def summarize(now, before, start, end):
 
 # ---- sending ----
 
+def recipients(value):
+    """REPORT_TO as a list: "a@x.com, b@y.com" -> ["a@x.com", "b@y.com"]."""
+    return [address.strip() for address in value.split(",") if address.strip()]
+
+
 def send(api_key, sender, to, subject, text, body):
     return request(
         "https://api.resend.com/emails",
-        {"from": sender, "to": [to], "subject": subject, "text": text, "html": body},
+        {"from": sender, "to": recipients(to), "subject": subject, "text": text, "html": body},
         {"Authorization": f"Bearer {api_key}", "User-Agent": "tandava-weekly-report"},
     )
 

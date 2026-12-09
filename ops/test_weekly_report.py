@@ -73,6 +73,12 @@ class Summarize(unittest.TestCase):
         self.assertIn("&lt;script&gt;x", body)
 
 
+class Recipients(unittest.TestCase):
+    def test_one_or_several_addresses(self):
+        self.assertEqual(r.recipients("a@x.com"), ["a@x.com"])
+        self.assertEqual(r.recipients(" a@x.com, b@y.com ,"), ["a@x.com", "b@y.com"])
+
+
 class ByKey(unittest.TestCase):
     def test_umami_rows_become_a_dict(self):
         self.assertEqual(r.by_key([{"x": "a.com", "y": 3}, {"x": None, "y": "2"}]), {"a.com": 3, "(none)": 2})

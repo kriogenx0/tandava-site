@@ -35,7 +35,7 @@ week before:
 |---|---|---|
 | `UMAMI_USERNAME`, `UMAMI_PASSWORD` | Actions secret | Umami login that can view the tandavacult.com website |
 | `RESEND_API_KEY` | Actions secret | Resend key that can send from ironyoung.com |
-| `REPORT_TO` | Actions variable | Recipient address |
+| `REPORT_TO` | Actions variable | Recipient addresses, separated by commas |
 | `REPORT_FROM` | Actions variable, optional | Sender; default `TANDAVA▼ Analytics <info@ironyoung.com>` |
 
 Placeholders are in `ops/.env.example`. Locally, `make report` prints the
