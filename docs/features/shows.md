@@ -27,5 +27,4 @@ The Shows section of the home page (`#shows` in `index.html`).
 
 ## History
 
-- Implemented 2026-12-09 with the Fireside Lounge show. Not deployed until
-  main is pushed.
+- Implemented 2026-12-09 with the Fireside Lounge show.

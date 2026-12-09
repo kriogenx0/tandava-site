@@ -21,8 +21,10 @@ How TANDAVA▼ looks on every page (`index.html`, `privacy.html`, `404.html`).
   the site draws points down: the hero triangle, the scroll arrow, the
   footer mark, the section label markers (`.label::before`), the triangles in
   the starfield (`js/main.js`), the favicon, the app icons and the logo.
-  The *What We've Become* cover art keeps its own upright triangle; it's the
-  released artwork and isn't edited here.
+- **Album cover:** `assets/what-weve-become*` (JPEG, WebP, AVIF at 600 and
+  1200px) is the 2026 *What We've Become* artwork (white wings on black),
+  taken from Apple Music's listing. It replaced the older cover (a sky with
+  an upright triangle) that belonged to the earlier release.
 
 ## Updating
 
@@ -42,4 +44,5 @@ were blocked in that check).
 ## History
 
 - Implemented 2026-12-09: SVG/PNG logo, Baskerville + Cinzel fonts (replacing
-  Montserrat), all triangles pointing down. Not deployed until main is pushed.
+  Montserrat), all triangles pointing down; the news post no longer shows
+  the cover; the old album cover replaced with the 2026 artwork.
