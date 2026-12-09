@@ -9,19 +9,20 @@ confirmation email, honeypot and IP blocking.
 ## How it works
 
 - `index.html`: an iframe of
-  `https://ironyoung.com/embed/subscribe/tandava?theme=dark` (the code from
-  the Embed button on Promote > Subscribers, with `?theme=dark` for this
-  site), plus a "How we use your email" link to `/privacy#newsletter`.
-- `css/style.css`: `.newsletter__frame` centers the embed, clips it to the
-  form's 10px corners and replaces the embed code's inline
-  style (no border, full width up to 560px). The height matches the form exactly
-  (182px, 202px on phones) because the embed's page has an opaque
-  background and can't resize its frame; a message that wraps to two lines
-  on a phone is cut off at the bottom.
-- The embed's look and wording ("Get updates from …", pink Subscribe button)
-  come from Iron Young and can't be styled from this site. Its heading uses
-  the band's name on Iron Young.
-- The embed sets no cookies.
+  `https://ironyoung.com/embed/subscribe/tandava?theme=dark&bg=transparent&accent=f1f0ec&font=serif&corners=square`
+  (the code from the Embed button on Promote > Subscribers, plus Iron Young's
+  embed style options so it matches the site: no background of its own, the
+  site's off-white for the button, serif text, square corners), and a "How we
+  use your email" link to `/privacy#newsletter`.
+- `css/style.css`: `.newsletter__frame` centers the embed (full width up to
+  560px, no border) in place of the embed code's inline style. The height
+  matches the form (182px, 202px on phones) because the embed can't resize
+  its frame; a message that wraps to two lines on a phone is cut off at the
+  bottom. It must not set `color-scheme`, or the browser paints the frame
+  opaque.
+- The embed's wording ("Get updates from …") and its sans-serif input
+  placeholder come from Iron Young. Its heading uses the band's name on Iron
+  Young. The embed sets no cookies.
 
 ## Who can change it
 
@@ -44,3 +45,5 @@ errors from this site.
   handler, `/api/subscribe` and the `newsletter-signup` Umami event were
   removed. The Resend segment "TANDAVA▼ newsletter" and the Coolify
   variables `RESEND_API_KEY`/`RESEND_SEGMENT_ID` were left in place, unused.
+- 2026-12-09: centered, and switched to Iron Young's new embed style
+  options (Iron Young commit "Let sites restyle the embeds…").

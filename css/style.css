@@ -454,9 +454,10 @@ ol, ul { padding: 0; list-style: none; }
 
 /* ── Newsletter ── */
 
-/* Iron Young's signup embed, centered under the label. Its page has an
-   opaque background and can't size itself, so the frame matches the form's
-   height exactly and clips to the form's 10px corners. */
+/* Iron Young's signup embed, centered under the label. Its src asks for a
+   see-through background, a white button, serif text and square corners to
+   match the site. It can't size itself, so the frame matches the form's
+   height. No color-scheme here: a mismatch makes the frame opaque. */
 .newsletter__frame {
   display: block;
   width: 100%;
@@ -464,9 +465,6 @@ ol, ul { padding: 0; list-style: none; }
   height: 182px;
   margin: 0 auto;
   border: 0;
-  border-radius: 10px;
-  overflow: hidden;
-  color-scheme: dark;
 }
 .newsletter__fine { margin-top: 16px; font-size: 13px; color: var(--dim); text-align: center; }
 .newsletter__fine a { color: inherit; text-underline-offset: 4px; }
