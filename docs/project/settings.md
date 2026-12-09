@@ -1,4 +1,5 @@
 ## Project Settings
 
-- **Platforms:** frontend
+- **Platforms:** marketing-site
+- **Release model:** continuous
 - **Prototyping mode:** on
