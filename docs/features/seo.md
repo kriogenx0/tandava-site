@@ -9,9 +9,10 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
   (`https://tandavacult.com/`), `robots.txt` (allows everything, points to the
   sitemap) and `sitemap.xml` (the one page).
 - **Structured data:** a JSON-LD `MusicGroup` in `index.html` with the members,
-  genre, home city, Bandcamp and Instagram links, and two `MusicAlbum`s: the
-  2026 Apple Music release (with a `PreOrder` offer that starts at the release
-  time) and the 2017 Bandcamp release.
+  genre, home city, Bandcamp and Instagram links, and the `MusicAlbum`
+  *What We've Become* (out 2026-12-11 on Apple Music, with a `PreOrder` offer
+  that starts at the release time; its Bandcamp page is a `sameAs` link). The
+  Bandcamp listing's "May 2017" date is wrong and isn't used anywhere.
 - **Link previews:** Open Graph and Twitter card tags. The share image is
   `assets/og-image.jpg`, a 1200x630 crop of the band photo
   (`assets/photos/band-stone-wall.jpg`), so `summary_large_image` cards show it
