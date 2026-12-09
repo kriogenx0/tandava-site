@@ -38,6 +38,8 @@ jobs:
           done
           docker logs tandava-site
           exit 1
+      - name: Check pages, redirects and links
+        run: test/site.sh http://localhost:8080
       - name: Push the image to GHCR
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:

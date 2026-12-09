@@ -7,12 +7,25 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
 
 - **Search:** `<title>`, meta description, `robots` meta, canonical URL
   (`https://tandavacult.com/`), `robots.txt` (allows everything, points to the
-  sitemap) and `sitemap.xml` (the one page, with the band photo and album
-  cover as image entries).
+  sitemap) and `sitemap.xml` (the home page, with the band photo and album
+  cover as image entries; `/privacy` is `noindex` and left out).
+- **AI search:** `llms.txt` at the root summarizes the band, the album and
+  the key links in Markdown. AI crawlers aren't blocked.
+- **Pages and errors:** pages are served without `.html` (`/privacy`), and
+  `/privacy.html` 301s there. Unknown paths get `404.html` with a real 404
+  status and a link home.
 - **Server (`deploy/nginx.conf`):** `www.tandavacult.com` answers with a 301
   to the bare domain so search engines see one host; gzip for HTML, CSS, JS,
-  JSON, SVG and XML; `Cache-Control: no-cache` on the page, one day on CSS/JS
-  and a week on images and icons (filenames aren't fingerprinted).
+  JSON, SVG and XML; `Cache-Control: no-cache` on pages and root files, one
+  day on CSS/JS and a week on images, icons and fonts (filenames aren't
+  fingerprinted). Redirects are relative (`absolute_redirect off`) so they
+  keep the visitor's https host.
+- **Speed:** the two fonts are self-hosted latin subsets in
+  `assets/fonts/` (OFL; see its README) with `font-display: swap`, and the
+  first-screen ones are preloaded, so there's no request to Google. The album
+  cover and band photo are served as AVIF, then WebP, then JPEG through
+  `<picture>`, each at two widths, with `width`/`height` set and lazy
+  loading (none are on the first screen).
 - **Structured data:** a JSON-LD `WebSite` and a `MusicGroup` in `index.html` with the members,
   genre, home city, Bandcamp and Instagram links, and the `MusicAlbum`
   *What We've Become* (out 2026-12-11 on Apple Music, with a `PreOrder` offer
@@ -39,7 +52,9 @@ URLs, the domain and filenames keep the plain spelling.
 
 ## Updating
 
-- After a content change, bump `<lastmod>` in `sitemap.xml`.
+- After a content change, bump `<lastmod>` in `sitemap.xml`. A new indexable
+  page must be added there too; `make test` fails until it is.
+- `llms.txt` says the album "comes out" December 11; update it after release.
 - After the release, the `PreOrder` availability in the JSON-LD and the share
   description ("out December 11, 2026") can be updated to say it's out.
 - To change the share image, replace `assets/og-image.jpg` with another
@@ -53,12 +68,18 @@ URLs, the domain and filenames keep the plain spelling.
 
 ## Tests
 
-No automated tests (static site; CI smoke-tests the image). Checked by building
-the Docker image and loading it in Chromium at 1280px and 375px: every icon,
-the manifest, the share image, `robots.txt` and `sitemap.xml` return 200 with
-the right content type, the JSON-LD parses, no console errors or failed
-requests, no horizontal scroll. Not checked against live preview scrapers
-(Facebook Sharing Debugger, X card validator) since it isn't deployed yet.
+`make test` (and CI, before it deploys) serves the image and runs
+`test/site.sh`: every page and root file returns 200, `/privacy.html` 301s,
+unknown paths return 404 with a link home, every `href`/`src`/`srcset` and CSS
+`url()` resolves, every sitemap URL resolves and every indexable page is in
+the sitemap, and outbound links don't 404 (403/429 from sites that block
+scripts only warn). `SKIP_OUTBOUND=1` skips the outbound part.
+
+Earlier manual check: built the image and loaded it in Chromium at 1280px and
+375px: icons, manifest, share image, `robots.txt` and `sitemap.xml` return 200
+with the right content type, the JSON-LD parses, no console errors. Not
+checked against live preview scrapers (Facebook Sharing Debugger, X card
+validator).
 
 ## History
 
@@ -66,3 +87,7 @@ requests, no horizontal scroll. Not checked against live preview scrapers
   album in the JSON-LD, the favicon set and manifest, sitemap date, and the
   "TANDAVA▼" name everywhere, the nginx config (www redirect, gzip,
   caching), sitemap images and the `WebSite` schema.
+- Implemented 2026-12-09 (marketing-site rules): `llms.txt`, the 404 page,
+  extensionless URLs, self-hosted fonts, AVIF/WebP images and the
+  `make test` link check. The nginx changes were tested with a local nginx
+  1.24, not the Docker image (no Docker in that session); CI runs the image.

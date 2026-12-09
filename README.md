@@ -7,6 +7,8 @@ Static band website served by nginx in Docker. The nginx site config is
 
 Run `make run` to build and serve the site at http://localhost:8080, or `make dev`
 to serve local files with changes visible on refresh. Stop it with `make stop`.
+`make test` builds and serves the image and checks pages, redirects, the 404
+page, the sitemap and every link (`test/site.sh`; CI runs it before deploying).
 
 ## Production
 
@@ -30,7 +32,7 @@ The shared proxy's Docker-provider constraint includes Tandava's application UUI
 Tandava hostnames. Preserve these rules when editing the shared proxy.
 
 Nothing is built on the VPS. On `main`, CI (`.github/workflows/ci.yml`) builds
-`/Dockerfile`, checks the home page answers, pushes the image to
+`/Dockerfile`, checks the home page answers, runs `test/site.sh`, pushes the image to
 `ghcr.io/kriogenx0/tandava-site/prod:sha-<commit>` (and `latest`), then its deploy job
 sets Coolify's build-time `IMAGE_TAG` to that tag and deploys. Coolify builds
 `deploy/Dockerfile.coolify`, which only pulls the image, and Auto Deploy is off.

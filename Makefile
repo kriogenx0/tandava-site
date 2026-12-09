@@ -2,7 +2,7 @@ IMAGE := tandava-site
 NAME  := tandava-site
 PORT  ?= 8080
 
-.PHONY: build run dev stop logs rules rules-check
+.PHONY: build run dev stop logs test rules rules-check
 
 build:
 	docker build -t $(IMAGE) .
@@ -23,6 +23,13 @@ stop:
 
 logs:
 	docker logs -f $(NAME)
+
+# Build the image, serve it, and check pages, redirects, the 404 page, the
+# sitemap and every internal and outbound link (test/site.sh).
+# SKIP_OUTBOUND=1 skips the outbound links when offline.
+test: run
+	@for i in $$(seq 1 20); do curl -fsS -o /dev/null http://localhost:$(PORT)/ && break; sleep 1; done
+	@test/site.sh http://localhost:$(PORT); code=$$?; $(MAKE) -s stop; exit $$code
 
 ##@ Agent rules
 
