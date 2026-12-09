@@ -85,12 +85,39 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "name": "TANDAVA▼ at Fireside Lounge",
+    "startDate": "2027-01-29",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Fireside Lounge",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1453 Webster St",
+        "addressLocality": "Alameda",
+        "addressRegion": "CA",
+        "postalCode": "94501",
+        "addressCountry": "US"
+      }
+    },
+    "performer": {"@id": "https://tandavacult.com/#band"},
+    "organizer": {"@id": "https://tandavacult.com/#band"},
+    "image": "https://tandavacult.com/assets/og-image.jpg",
+    "url": "https://tandavacult.com/#shows"
+  }
+  </script>
+
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://analytics.homecloud.one/script.js" data-website-id="4dd06e52-b9da-4bbc-9066-9fb3ba62e595" data-domains="tandavacult.com,www.tandavacult.com"></script>
 </head>
@@ -102,8 +129,7 @@
 
   <header class="nav" id="top">
     <a class="nav__mark" href="#top" aria-label="TANDAVA▼ — home">
-      <svg class="tri" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z"/></svg>
-      <span>TANDAVA▼</span>
+      <img src="assets/logo.svg" width="141" height="15" alt="">
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav__links" id="nav-links" aria-label="Sections">
@@ -119,8 +145,8 @@
 
     <!-- ───────────── Hero ───────────── -->
     <section class="hero">
-      <svg class="hero__tri" viewBox="0 0 240 208" aria-hidden="true"><path d="M120 2 238 206H2Z"/></svg>
-      <h1 class="hero__name">TANDAVA▼</h1>
+      <svg class="hero__tri" viewBox="0 0 240 208" aria-hidden="true"><path d="M2 2H238L120 206Z"/></svg>
+      <h1 class="hero__name"><img src="assets/logo.svg" width="860" height="93" alt="TANDAVA▼"></h1>
       <p class="hero__tag">Create <span aria-hidden="true">/</span> Destroy</p>
       <p class="hero__meta">Post-hardcore &middot; San Francisco, California</p>
       <!-- Release countdown. js/main.js counts down to data-release (Apple
@@ -140,7 +166,7 @@
         <a class="btn" href="#music">Listen</a>
       </div>
       <a class="hero__down" href="#news" aria-label="Scroll to news">
-        <svg class="tri tri--down" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z"/></svg>
+        <svg class="tri" viewBox="0 0 24 21" aria-hidden="true"><path d="M1 1H23L12 20Z"/></svg>
       </a>
     </section>
 
@@ -237,19 +263,21 @@
     </section>
 
     <!-- ───────────── Shows ─────────────
-         To add a show, replace the .shows__none paragraph with a list:
-           <ul class="shows">
-             <li>
-               <time datetime="2026-11-14">Nov 14</time>
-               <span class="shows__venue">Venue name</span>
-               <span class="shows__city">City, ST</span>
-               <a class="btn" href="https://ticket-link">Tickets</a>
-             </li>
-           </ul>
+         One <li> per show, soonest first. Add a ticket button when there is a
+         link:  <a class="btn" href="https://ticket-link" target="_blank" rel="noopener">Tickets</a>
+         Add each show to the MusicEvent JSON-LD in <head> too, and remove
+         past shows from both. With no shows left, replace the list with:
+           <p class="shows__none">No dates announced yet. Release shows will be posted here first.</p>
     -->
     <section class="section" id="shows">
       <h2 class="label">Shows</h2>
-      <p class="shows__none">No dates announced yet. Release shows will be posted here first.</p>
+      <ul class="shows">
+        <li>
+          <time datetime="2027-01-29">Fri, Jan 29, 2027</time>
+          <span class="shows__venue">Fireside Lounge</span>
+          <span class="shows__city">Alameda, CA</span>
+        </li>
+      </ul>
     </section>
 
     <!-- ───────────── About ───────────── -->
@@ -297,7 +325,7 @@
     </ul>
 
     <p class="footer__fine">
-      <svg class="tri" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z"/></svg>
+      <svg class="tri" viewBox="0 0 24 21" aria-hidden="true"><path d="M1 1H23L12 20Z"/></svg>
       <span>&copy; <span id="year">2026</span> TANDAVA▼. All rights reserved.</span>
       <span aria-hidden="true">&middot;</span>
       <a href="/privacy">Privacy</a>

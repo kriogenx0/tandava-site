@@ -26,7 +26,8 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
   cover and band photo are served as AVIF, then WebP, then JPEG through
   `<picture>`, each at two widths, with `width`/`height` set and lazy
   loading (none are on the first screen).
-- **Structured data:** a JSON-LD `WebSite` and a `MusicGroup` in `index.html` with the members,
+- **Structured data:** a JSON-LD `WebSite`, a `MusicEvent` per show (see
+  [shows.md](shows.md)) and a `MusicGroup` in `index.html` with the members,
   genre, home city, Bandcamp and Instagram links, and the `MusicAlbum`
   *What We've Become* (out 2026-12-11 on Apple Music, with a `PreOrder` offer
   that starts at the release time; its Bandcamp page
@@ -41,7 +42,8 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
   `favicon.ico` (16/32/48, copied to the site root by the `Dockerfile`, since
   browsers and crawlers ask for `/favicon.ico`), `assets/apple-touch-icon.png`
   (180), and `manifest.json` with 192 and 512 PNGs. The PNG and ICO icons are
-  the outlined triangle in off-white on the site's near-black (`#060608`).
+  the outlined downward triangle (the band's ▼) in off-white on the site's
+  near-black (`#060608`).
 
 ## Band name
 
@@ -87,6 +89,8 @@ validator).
   album in the JSON-LD, the favicon set and manifest, sitemap date, and the
   "TANDAVA▼" name everywhere, the nginx config (www redirect, gzip,
   caching), sitemap images and the `WebSite` schema.
+- 2026-12-09: icons redrawn with a downward triangle (Alex: no upright
+  triangles).
 - Implemented 2026-12-09 (marketing-site rules): `llms.txt`, the 404 page,
   extensionless URLs, self-hosted fonts, AVIF/WebP images and the
   `make test` link check. The nginx changes were tested with a local nginx

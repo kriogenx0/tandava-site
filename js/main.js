@@ -71,9 +71,9 @@
         if (s.triangle) {
           const h = s.r * 3.2;
           ctx.beginPath();
-          ctx.moveTo(x, y - h);
-          ctx.lineTo(x + h * 0.9, y + h * 0.6);
-          ctx.lineTo(x - h * 0.9, y + h * 0.6);
+          ctx.moveTo(x, y + h);
+          ctx.lineTo(x + h * 0.9, y - h * 0.6);
+          ctx.lineTo(x - h * 0.9, y - h * 0.6);
           ctx.closePath();
           ctx.stroke();
         } else {
