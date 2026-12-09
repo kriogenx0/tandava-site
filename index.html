@@ -89,9 +89,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/libre-baskerville-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://analytics.homecloud.one/script.js" data-website-id="4dd06e52-b9da-4bbc-9066-9fb3ba62e595" data-domains="tandavacult.com,www.tandavacult.com"></script>
 </head>
@@ -151,7 +150,11 @@
 
       <article class="post">
         <div class="post__art">
-          <img src="assets/what-weve-become.jpg" width="1200" height="1200" alt="What We've Become cover: a black-and-white sky with a thin outlined triangle above the band name" loading="lazy">
+          <picture>
+            <source type="image/avif" srcset="assets/what-weve-become-600.avif 600w, assets/what-weve-become.avif 1200w" sizes="320px">
+            <source type="image/webp" srcset="assets/what-weve-become-600.webp 600w, assets/what-weve-become.webp 1200w" sizes="320px">
+            <img src="assets/what-weve-become.jpg" srcset="assets/what-weve-become-600.jpg 600w, assets/what-weve-become.jpg 1200w" sizes="320px" width="1200" height="1200" alt="What We've Become cover: a black-and-white sky with a thin outlined triangle above the band name" loading="lazy">
+          </picture>
         </div>
         <div class="post__body">
           <p class="post__date"><time datetime="2026-12-08">December 8, 2026</time> &middot; New album</p>
@@ -174,7 +177,11 @@
 
       <div class="release">
         <a class="release__cover" href="https://tandavacult.bandcamp.com/album/what-weve-become-2" target="_blank" rel="noopener">
-          <img src="assets/what-weve-become.jpg" width="1200" height="1200" alt="What We've Become cover: a black-and-white sky with a thin outlined triangle above the band name">
+          <picture>
+            <source type="image/avif" srcset="assets/what-weve-become-600.avif 600w, assets/what-weve-become.avif 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 440px">
+            <source type="image/webp" srcset="assets/what-weve-become-600.webp 600w, assets/what-weve-become.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 440px">
+            <img src="assets/what-weve-become.jpg" srcset="assets/what-weve-become-600.jpg 600w, assets/what-weve-become.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 440px" width="1200" height="1200" alt="What We've Become cover: a black-and-white sky with a thin outlined triangle above the band name" loading="lazy">
+          </picture>
         </a>
         <div class="release__info">
           <p class="release__meta">Out <time datetime="2026-12-11">December 11, 2026</time></p>
@@ -205,9 +212,12 @@
     <!-- ───────────── Photos ─────────────
          To add a photo, put the file in assets/photos/ and add a figure to .photos:
            <figure class="photo">
-             <img src="assets/photos/your-file.jpg" alt="Describe the photo" loading="lazy">
+             <img src="assets/photos/your-file.jpg" width="W" height="H" alt="Describe the photo" loading="lazy">
              <figcaption></figcaption>
            </figure>
+         Set width/height to the file's pixel size so nothing shifts while it loads.
+         For faster loading, also add AVIF/WebP copies and wrap the img in a
+         <picture>, like the band photo below.
          Use class="photo photo--wide" for a tile two columns wide. Set the caption
          in <figcaption> (photo credit, venue, year). A lone photo fills the row.
     -->
@@ -216,7 +226,11 @@
 
       <div class="photos">
         <figure class="photo photo--wide">
-          <img src="assets/photos/band-stone-wall.jpg" width="1800" height="1107" alt="The four members of TANDAVA▼, all dressed in black, leaning against a pale cream stone wall" loading="lazy">
+          <picture>
+            <source type="image/avif" srcset="assets/photos/band-stone-wall-900.avif 900w, assets/photos/band-stone-wall.avif 1800w" sizes="(max-width: 760px) 100vw, 540px">
+            <source type="image/webp" srcset="assets/photos/band-stone-wall-900.webp 900w, assets/photos/band-stone-wall.webp 1800w" sizes="(max-width: 760px) 100vw, 540px">
+            <img src="assets/photos/band-stone-wall.jpg" srcset="assets/photos/band-stone-wall-900.jpg 900w, assets/photos/band-stone-wall.jpg 1800w" sizes="(max-width: 760px) 100vw, 540px" width="1800" height="1107" alt="The four members of TANDAVA▼, all dressed in black, leaning against a pale cream stone wall" loading="lazy">
+          </picture>
           <figcaption></figcaption>
         </figure>
       </div>
@@ -265,6 +279,8 @@
     <p class="footer__fine">
       <svg class="tri" viewBox="0 0 24 21" aria-hidden="true"><path d="M12 1 23 20H1Z"/></svg>
       <span>&copy; <span id="year">2026</span> TANDAVA▼. All rights reserved.</span>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/privacy">Privacy</a>
     </p>
   </footer>
 
