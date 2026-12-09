@@ -280,23 +280,13 @@
     </section>
 
     <!-- ───────────── Newsletter ─────────────
-         Posts to /api/subscribe (deploy/subscribe.js), which adds the
-         address to the Resend newsletter segment. -->
+         Iron Young's signup embed for the band (Promote > Subscribers on
+         ironyoung.com). Signups land in the band's Iron Young subscriber
+         list, with a confirmation email. -->
     <section class="section newsletter" id="newsletter">
       <h2 class="label">Newsletter</h2>
-      <p class="newsletter__lead">New music and show dates, by email.</p>
-      <form class="newsletter__form" action="/api/subscribe" method="post" novalidate>
-        <label class="newsletter__field">
-          <span class="visually-hidden">Email address</span>
-          <input class="newsletter__input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-        </label>
-        <label class="newsletter__trap" aria-hidden="true">Leave this empty
-          <input type="text" name="website" tabindex="-1" autocomplete="off">
-        </label>
-        <button class="btn btn--solid newsletter__submit" type="submit">Join the list</button>
-      </form>
-      <p class="newsletter__status" role="status" aria-live="polite"></p>
-      <p class="newsletter__fine">A few emails a year. Unsubscribe from any of them. <a href="/privacy#newsletter">Privacy</a></p>
+      <iframe class="newsletter__frame" src="https://ironyoung.com/embed/subscribe/tandava?theme=dark" title="Get updates from TANDAVA▼" loading="lazy"></iframe>
+      <p class="newsletter__fine"><a href="/privacy#newsletter">How we use your email</a></p>
     </section>
 
   </main>

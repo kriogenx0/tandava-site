@@ -1,8 +1,7 @@
 # Tandava Cult
 
 Static band website served by nginx in Docker. The nginx site config is
-`deploy/nginx.conf` (www-to-bare redirect, gzip, cache headers, the newsletter
-endpoint); `deploy/nginx-main.conf` replaces the image's main config to load njs.
+`deploy/nginx.conf` (www-to-bare redirect, gzip, cache headers).
 
 ## Local development
 
@@ -13,10 +12,9 @@ page, the sitemap and every link (`test/site.sh`; CI runs it before deploying).
 
 ## Newsletter signup
 
-The home page's signup form posts to `/api/subscribe`, an njs handler inside
-nginx (`deploy/subscribe.js`) that adds the address to a Resend segment. In
-production it needs the Coolify runtime variables `RESEND_API_KEY` and
-`RESEND_SEGMENT_ID` (`deploy/.env.example`); see `docs/features/newsletter.md`.
+The home page's signup form is Iron Young's embed for the band
+(`ironyoung.com/embed/subscribe/tandava`); subscribers are managed on Iron
+Young. See `docs/features/newsletter.md`.
 
 ## Weekly analytics email
 

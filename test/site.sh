@@ -53,29 +53,6 @@ for ref in $( (echo "$page_refs"; echo "$css_refs") | grep -vE '^(https?:|mailto
   expect 200 "$path"
 done
 
-# Newsletter signup (deploy/subscribe.js). Test runs have no Resend key, so a
-# valid address gets 503 and nothing reaches Resend.
-echo "Newsletter signup"
-signup() {
-  curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST "$@" "$BASE/api/subscribe"
-}
-check() {
-  local want="$1" what="$2" got; shift 2
-  got="$(signup "$@")"
-  if [ "$got" = "$want" ]; then pass "$want $what"; else fail "$what returned $got, expected $want"; fi
-}
-json=(-H 'Content-Type: application/json')
-expect 403 /api/subscribe
-check 415 "form-encoded post" --data 'email=fan@example.com'
-check 400 "bad JSON" "${json[@]}" --data 'nope'
-check 400 "invalid email" "${json[@]}" --data '{"email":"not-an-email"}'
-check 400 "missing email" "${json[@]}" --data '{}'
-check 200 "honeypot filled" "${json[@]}" --data '{"email":"bot@example.com","website":"spam"}'
-check 503 "valid email without a Resend key" "${json[@]}" --data '{"email":"fan@example.com"}'
-check 413 "oversized body" "${json[@]}" --data "{\"email\":\"$(head -c 4000 /dev/zero | tr '\0' a)@example.com\"}"
-if curl -s -X POST "${json[@]}" --data '{}' "$BASE/api/subscribe" | grep -q '"message"'; then
-  pass "errors come back as JSON"; else fail "error response has no JSON message"; fi
-
 echo "Sitemap"
 for loc in $(curl -s "$BASE/sitemap.xml" | grep -oE '<(loc|image:loc)>[^<]+' | sed -E 's/<[^>]+>//'); do
   path="/${loc#https://tandavacult.com/}"

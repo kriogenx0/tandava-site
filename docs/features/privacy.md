@@ -7,13 +7,14 @@ page footer links to it, and so do the privacy and 404 pages.
 
 - The site sets no cookies, shows no ads and doesn't track across sites. The
   only personal detail it asks for is an email address, for the newsletter.
-- Newsletter addresses are kept in Resend, used only for band news, never
-  shared or sold; every email can unsubscribe and people can ask for deletion
-  (see [newsletter.md](newsletter.md)). `/privacy#newsletter` is linked from
-  the signup form.
+- The newsletter form is Iron Young's embed: Iron Young keeps the address
+  and signup IP and sends a confirmation email; addresses are used only for
+  band news, never sold; every email can unsubscribe and people can ask for
+  deletion; Iron Young's privacy policy also applies (see
+  [newsletter.md](newsletter.md)). `/privacy#newsletter` is linked under the
+  form.
 - Visits are counted with the self-hosted, cookie-free Umami (see
-  [analytics.md](analytics.md)), including pre-order button clicks and
-  newsletter signups.
+  [analytics.md](analytics.md)), including pre-order button clicks.
 - The server keeps short-lived request logs, including IP addresses.
 - The Bandcamp player and the Apple Music, Bandcamp and Instagram links fall
   under those services' own policies.

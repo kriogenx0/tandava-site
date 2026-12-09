@@ -1,5 +1,0 @@
-# The nginx image fills in the container's DNS servers at start
-# (NGINX_ENTRYPOINT_LOCAL_RESOLVERS in /Dockerfile), so njs can look up
-# api.resend.com for the newsletter signup.
-resolver ${NGINX_LOCAL_RESOLVERS} valid=300s ipv6=off;
-resolver_timeout 5s;
