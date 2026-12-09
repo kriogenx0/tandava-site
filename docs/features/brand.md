@@ -28,6 +28,11 @@ How TANDAVA▼ looks on every page (`index.html`, `privacy.html`, `404.html`).
 
 ## Updating
 
+- Images and icons are cached by browsers for a week and their filenames
+  aren't fingerprinted, so when one is replaced, bump the `?v=` on its
+  references (cover images, favicons, apple-touch icon, manifest icons) so
+  visitors get the new file at once.
+
 - To regenerate the logo (for example in another weight), draw the Cinzel
   glyph outlines for "TANDAVA" with fontTools and append the triangle path;
   render the PNG from the SVG in Chromium.

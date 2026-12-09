@@ -343,8 +343,6 @@ ol, ul { padding: 0; list-style: none; }
 .release__cover {
   display: block;
   border: 1px solid var(--line);
-  /* notch one corner — a quiet triangle */
-  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
 }
 .release__cover img { filter: grayscale(1) contrast(1.05); transition: opacity 0.2s; }
 .release__cover:hover img { opacity: 0.85; }
@@ -439,14 +437,15 @@ ol, ul { padding: 0; list-style: none; }
   color: var(--text);
 }
 
-.shows { border-top: 1px solid var(--line); }
+.shows li:first-child { padding-top: 0; }
+/* Date, venue and city read as one line; a ticket button sits at the end. */
 .shows li {
   line-height: 1.4;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 0;
+  grid-template-columns: 10rem max-content minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 28px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 .shows time { font: 400 1.05rem/1 var(--display); color: var(--white); }
@@ -571,7 +570,8 @@ ol, ul { padding: 0; list-style: none; }
   .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo--wide { aspect-ratio: 2; }
 
-  .shows li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .shows li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 0; }
+  .shows time { margin-bottom: 4px; }
   .shows .btn { justify-self: start; }
 
   .newsletter__frame { height: 202px; }
