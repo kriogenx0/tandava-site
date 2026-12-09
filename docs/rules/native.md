@@ -1,7 +1,7 @@
-<!-- agent-rules:synced from agent-rules@1.4.0+19 (fa63a39) sha256:eaaa7f9dc9a4. Edit agent-rules/docs/rules/native.md, then run `make rules`; local edits here are not kept. -->
+<!-- agent-rules:synced from agent-rules@3.1.0+2 (1ab8493) sha256:8f12587d32df. Edit agent-rules/docs/rules/native.md, then run `make rules`; local edits here are not kept. -->
 # Native
 
-For macOS/iOS development.
+For native app development (macOS, iOS, tvOS).
 
 ## Build directory
 
@@ -9,7 +9,7 @@ macOS app builds go in `build/` at the repo root, not `.build/`. Point the build
 
 ## CI builds
 
-With [prototyping mode](prototyping-mode.md) on, GitHub Actions runs only when a release is tagged, not on pushes or pull requests. Trigger the workflows on tag pushes (`on: push: tags: ['v*']`, matching the tags `make release` creates; see [versioning.md](versioning.md)) and drop their `push` and `pull_request` branch triggers. The release run tests the app, then builds it only if the tests pass. Between releases, run `make test` (or the project's test command) locally after each commit, before pushing, and never push a commit whose tests fail. With prototyping mode off, leave the project's existing triggers alone.
+With [prototyping mode](prototyping-mode.md) on, GitHub Actions runs only when a release is tagged, not on pushes or pull requests. Trigger the workflows on tag pushes (`on: push: tags: ['v*']`, matching the tags `make release` creates; see [versioning.md](versioning.md)) and drop their `push` and `pull_request` branch triggers. The release run only tests the app: don't build native apps (macOS, iOS, tvOS) in CI while prototyping mode is on, so leave out any build, archive or artifact upload steps; build them locally with the make targets below. Between releases, run `make test` (or the project's test command) locally after each commit, before pushing, and never push a commit whose tests fail. With prototyping mode off, the triggers follow the repo's [release model](release-model.md).
 
 ## Makefile
 
