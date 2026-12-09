@@ -22,6 +22,13 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
   (180), and `manifest.json` with 192 and 512 PNGs. The PNG and ICO icons are
   the outlined triangle in off-white on the site's near-black (`#060608`).
 
+## Band name
+
+The band name is written "TANDAVA▼" everywhere a name appears: visible text,
+the title, meta and Open Graph tags, JSON-LD (`name`, with `alternateName`
+"Tandava" so plain-text searches still match), the manifest and alt text.
+URLs, the domain and filenames keep the plain spelling.
+
 ## Updating
 
 - After a content change, bump `<lastmod>` in `sitemap.xml`.
@@ -42,4 +49,5 @@ requests, no horizontal scroll. Not checked against live preview scrapers
 ## History
 
 - Implemented 2026-12-09: share image, Open Graph and Twitter tags, the 2026
-  album in the JSON-LD, the favicon set and manifest, sitemap date.
+  album in the JSON-LD, the favicon set and manifest, sitemap date, and the
+  "TANDAVA▼" name everywhere.
