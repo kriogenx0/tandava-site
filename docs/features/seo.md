@@ -37,7 +37,7 @@ Instagram, Facebook, X, Slack, Discord) and as a browser or home-screen icon.
 - **Link previews:** Open Graph and Twitter card tags. The share image is
   `assets/og-image.jpg`, a 1200x630 crop of the band photo
   (`assets/photos/band-stone-wall.jpg`), so `summary_large_image` cards show it
-  uncropped. The description mentions the December 11, 2026 release.
+  uncropped. The description says the album is out on Bandcamp, Spotify and Apple Music.
 - **Icons:** `assets/favicon.svg` (adapts to light and dark tabs),
   `favicon.ico` (16/32/48, copied to the site root by the `Dockerfile`, since
   browsers and crawlers ask for `/favicon.ico`), `assets/apple-touch-icon.png`
@@ -56,9 +56,8 @@ URLs, the domain and filenames keep the plain spelling.
 
 - After a content change, bump `<lastmod>` in `sitemap.xml`. A new indexable
   page must be added there too; `make test` fails until it is.
-- `llms.txt` says the album "comes out" December 11; update it after release.
-- After the release, the `PreOrder` availability in the JSON-LD and the share
-  description ("out December 11, 2026") can be updated to say it's out.
+- Keep the genre ("Poetic post-hardcore") the same in the title, meta
+  description, JSON-LD `genre`, `manifest.json` and `llms.txt`.
 - To change the share image, replace `assets/og-image.jpg` with another
   1200x630 JPEG and update `og:image:alt` / `twitter:image:alt`.
 

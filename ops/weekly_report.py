@@ -27,7 +27,8 @@ from zoneinfo import ZoneInfo
 
 UMAMI_URL = "https://analytics.homecloud.one"
 WEBSITE_ID = "4dd06e52-b9da-4bbc-9066-9fb3ba62e595"
-PREORDER_EVENT = "preorder-apple-music"
+LISTEN_EVENT = "listen-click"  # the hero's Bandcamp / Spotify / Apple Music buttons
+BOOKING_EVENT = "booking-inquiry"
 TIMEZONE = ZoneInfo("America/Los_Angeles")
 DEFAULT_FROM = "TANDAVA▼ Analytics <info@ironyoung.com>"
 TOP_N = 5
@@ -100,8 +101,8 @@ class Umami:
             "referrers": by_key(self.get("metrics", type="referrer", limit=TOP_N, **span)),
             "pages": by_key(self.get("metrics", type="path", limit=TOP_N, **span)),
             "events": by_key(self.get("metrics", type="event", **span)),
-            "preorder": by_key(
-                self.get("event-data/values", event=PREORDER_EVENT, propertyName="location", **span),
+            "listen": by_key(
+                self.get("event-data/values", event=LISTEN_EVENT, propertyName="platform", **span),
                 key="value", value="total",
             ),
         }
@@ -112,7 +113,7 @@ class Umami:
 def summarize(now, before, start, end):
     """Builds (subject, text, html) from two weeks of Umami data."""
     s, p = now["stats"], before["stats"]
-    clicks, clicks_before = now["events"].get(PREORDER_EVENT, 0), before["events"].get(PREORDER_EVENT, 0)
+    clicks, clicks_before = now["events"].get(LISTEN_EVENT, 0), before["events"].get(LISTEN_EVENT, 0)
     visits = int(s.get("visits") or 0)
     time_per_visit = duration(int(s.get("totaltime") or 0) / visits) if visits else "0m 00s"
     bounce = f"{round(int(s.get('bounces') or 0) * 100 / visits)}%" if visits else "n/a"
@@ -121,15 +122,16 @@ def summarize(now, before, start, end):
         ("Visitors", int(s.get("visitors") or 0), int(p.get("visitors") or 0)),
         ("Visits", visits, int(p.get("visits") or 0)),
         ("Page views", int(s.get("pageviews") or 0), int(p.get("pageviews") or 0)),
-        ("Pre-order clicks", clicks, clicks_before),
+        ("Listen clicks", clicks, clicks_before),
+        ("Booking inquiries", now["events"].get(BOOKING_EVENT, 0), before["events"].get(BOOKING_EVENT, 0)),
     ]
     lists = [
-        ("Pre-order clicks by button", now["preorder"], before["preorder"]),
+        ("Listen clicks by platform", now["listen"], before["listen"]),
         ("Top referrers", now["referrers"], before["referrers"]),
         ("Top pages", now["pages"], before["pages"]),
     ]
     week = f"{start:%b %-d} to {end:%b %-d, %Y}"
-    subject = f"TANDAVA▼ weekly analytics: {headline[0][1]} visitors, {clicks} pre-order clicks ({week})"
+    subject = f"TANDAVA▼ weekly analytics: {headline[0][1]} visitors, {clicks} listen clicks ({week})"
     dashboard = f"{UMAMI_URL}/websites/{WEBSITE_ID}"
 
     text = [f"tandavacult.com, {week} (Pacific), compared with the week before", ""]

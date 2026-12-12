@@ -47,7 +47,7 @@ page_refs="$(for p in / /privacy /no-such-page; do curl -s "$BASE$p" | refs; don
 css_refs="$(curl -s "$BASE/css/style.css" | refs | sed 's#^\.\./#/#')"
 
 echo "Internal links and assets"
-for ref in $( (echo "$page_refs"; echo "$css_refs") | grep -vE '^(https?:|mailto:|#|data:|$)' | sort -u); do
+for ref in $( (echo "$page_refs"; echo "$css_refs") | grep -vE '^(https?:|mailto:|#|data:|/epk$|$)' | sort -u); do
   case "$ref" in /*) path="$ref" ;; *) path="/$ref" ;; esac
   path="${path%%#*}"
   expect 200 "$path"
@@ -65,6 +65,34 @@ for file in "$HERE"/*.html; do
   [ "$name" = index ] && url="https://tandavacult.com/" || url="https://tandavacult.com/$name"
   if curl -s "$BASE/sitemap.xml" | grep -q "<loc>$url</loc>"; then pass "sitemap lists $url"; else fail "sitemap is missing $url"; fi
 done
+
+# Booking form (deploy/booking.js). Test runs have no Resend key, so a valid
+# inquiry gets 503 and no email is sent.
+echo "Booking form"
+post() {
+  curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X POST "$@" "$BASE/api/booking"
+}
+check() {
+  local want="$1" what="$2" got; shift 2
+  got="$(post "$@")"
+  if [ "$got" = "$want" ]; then pass "$want $what"; else fail "$what returned $got, expected $want"; fi
+}
+json=(-H 'Content-Type: application/json')
+valid='{"name":"Pat Promoter","email":"pat@example.com","date":"March 14","venue":"Somewhere, Oakland","message":"Would love to have you open our show."}'
+expect 403 /api/booking
+check 415 "form-encoded post" --data 'name=x'
+check 400 "bad JSON" "${json[@]}" --data 'nope'
+check 400 "missing name" "${json[@]}" --data '{"email":"pat@example.com","message":"Would love to have you."}'
+check 400 "invalid email" "${json[@]}" --data '{"name":"Pat","email":"nope","message":"Would love to have you."}'
+check 200 "honeypot filled" "${json[@]}" --data '{"name":"Bot","email":"bot@example.com","message":"buy things now","website":"spam"}'
+check 503 "valid inquiry without a Resend key" "${json[@]}" --data "$valid"
+check 413 "oversized body" "${json[@]}" --data "{\"message\":\"$(head -c 20000 /dev/zero | tr '\0' a)\"}"
+if curl -s -X POST "${json[@]}" --data '{}' "$BASE/api/booking" | grep -q '"field":"name"'; then
+  pass "errors come back as JSON naming the field"; else fail "error response has no JSON field"; fi
+if curl -s "$BASE/" | grep -q 'tandavacult@'; then fail "booking address is in the page"; else pass "booking address stays out of the page"; fi
+
+echo "Press kit"
+expect 302 /epk
 
 # Outbound links: a 404/410 or no answer fails. Big sites often refuse
 # scripted requests (403, 429), so other errors only warn.

@@ -12,10 +12,11 @@ reads the Umami API and sends the email through Resend.
 For last week (Monday 00:00 to Sunday 23:59, Pacific), each compared with the
 week before:
 
-- Visitors, visits, page views and pre-order clicks (`preorder-apple-music`),
-  with the week-over-week change.
+- Visitors, visits, page views, listen clicks (`listen-click`) and booking
+  inquiries (`booking-inquiry`), with the week-over-week change.
 - Bounce rate and average visit length.
-- Pre-order clicks split by button (`location`: `hero` or `news`).
+- Listen clicks split by platform (`bandcamp`, `spotify`, `apple-music`).
+  Until 2026-12-12 this counted pre-order clicks instead.
 - Top 5 referrers and top 5 pages.
 - A link to the Umami dashboard.
 

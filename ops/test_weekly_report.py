@@ -6,13 +6,13 @@ import unittest
 import weekly_report as r
 
 
-def week(visitors, clicks, referrers=None, preorder=None):
+def week(visitors, clicks, referrers=None, listen=None):
     return {
         "stats": {"visitors": visitors, "visits": visitors + 2, "pageviews": visitors * 3, "bounces": 1, "totaltime": 300},
         "referrers": referrers or {},
         "pages": {"/": visitors * 3},
-        "events": {r.PREORDER_EVENT: clicks} if clicks else {},
-        "preorder": preorder or {},
+        "events": {r.LISTEN_EVENT: clicks} if clicks else {},
+        "listen": listen or {},
     }
 
 
@@ -49,20 +49,26 @@ class Summarize(unittest.TestCase):
         self.start, self.end = r.last_week(dt.date(2026, 12, 14))
 
     def test_headline_numbers_and_comparison(self):
-        now = week(120, 9, referrers={"instagram.com": 40}, preorder={"hero": 7, "news": 2})
+        now = week(120, 9, referrers={"instagram.com": 40}, listen={"spotify": 7, "bandcamp": 2})
         subject, text, body = r.summarize(now, week(100, 0), self.start, self.end)
-        self.assertIn("120 visitors, 9 pre-order clicks", subject)
+        self.assertIn("120 visitors, 9 listen clicks", subject)
         self.assertIn("Dec 7 to Dec 13, 2026", subject)
         self.assertIn("Visitors: 120 (+20%, was 100)", text)
-        self.assertIn("Pre-order clicks: 9 (new, was 0)", text)
-        self.assertIn("  hero: 7 (new)", text)
+        self.assertIn("Listen clicks: 9 (new, was 0)", text)
+        self.assertIn("  spotify: 7 (new)", text)
         self.assertIn("  instagram.com: 40 (new)", text)
         self.assertIn("<b>120</b>", body)
 
+    def test_booking_inquiries_are_counted(self):
+        now = week(10, 0)
+        now["events"][r.BOOKING_EVENT] = 2
+        _, text, _ = r.summarize(now, week(10, 0), self.start, self.end)
+        self.assertIn("Booking inquiries: 2 (new, was 0)", text)
+
     def test_empty_week_says_none_and_does_not_divide_by_zero(self):
-        empty = {"stats": {}, "referrers": {}, "pages": {}, "events": {}, "preorder": {}}
+        empty = {"stats": {}, "referrers": {}, "pages": {}, "events": {}, "listen": {}}
         subject, text, _ = r.summarize(empty, empty, self.start, self.end)
-        self.assertIn("0 visitors, 0 pre-order clicks", subject)
+        self.assertIn("0 visitors, 0 listen clicks", subject)
         self.assertIn("none this week", text)
         self.assertIn("Bounce rate: n/a", text)
 

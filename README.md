@@ -1,7 +1,8 @@
 # Tandava Cult
 
 Static band website served by nginx in Docker. The nginx site config is
-`deploy/nginx.conf` (www-to-bare redirect, gzip, cache headers).
+`deploy/nginx.conf` (www-to-bare redirect, gzip, cache headers, the booking
+endpoint and the `/epk` redirect); `deploy/nginx-main.conf` loads njs.
 
 ## Local development
 
@@ -15,6 +16,15 @@ page, the sitemap and every link (`test/site.sh`; CI runs it before deploying).
 The home page's signup form is Iron Young's embed for the band
 (`ironyoung.com/embed/subscribe/tandava`); subscribers are managed on Iron
 Young. See `docs/features/newsletter.md`.
+
+## Booking form and press kit
+
+The Booking form posts to `/api/booking`, an njs handler in the site's nginx
+(`deploy/booking.js`) that emails the inquiry through Resend. It needs the
+Coolify runtime variables `RESEND_API_KEY` and `BOOKING_TO` (optional
+`BOOKING_FROM`; see `deploy/.env.example`); without them it answers 503.
+`/epk` redirects to the press kit PDF in DigitalOcean Spaces. See
+`docs/features/booking.md`.
 
 ## Weekly analytics email
 

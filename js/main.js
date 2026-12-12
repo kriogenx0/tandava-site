@@ -130,40 +130,57 @@
   toggle.addEventListener('click', () => setMenu(!links.classList.contains('is-open')));
   links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 
-  /* ── Release countdown ──
-     Ticks down to the album's release time. Once it passes, the clock is
-     hidden, the label says "Out now" and the pre-order buttons say "Listen". */
+  /* ── Booking form ──
+     Posts the inquiry to /api/booking (deploy/booking.js), which emails the
+     band, and shows the answer next to the button. */
 
-  const countdown = document.querySelector('.countdown');
-  if (countdown) {
-    const release = Date.parse(countdown.dataset.release);
-    const clock = countdown.querySelector('.countdown__clock');
-    const label = countdown.querySelector('.countdown__label');
-    const nums = {};
-    clock.querySelectorAll('[data-unit]').forEach((el) => { nums[el.dataset.unit] = el; });
-    const pad = (n) => String(n).padStart(2, '0');
-    let timer = 0;
-
-    const tick = () => {
-      const left = Math.max(0, Math.floor((release - Date.now()) / 1000));
-      if (left === 0) {
-        clearInterval(timer);
-        clock.hidden = true;
-        label.textContent = "What We've Become \u00b7 Out now";
-        document.querySelectorAll('[data-preorder]').forEach((a) => { a.textContent = 'Listen on Apple Music'; });
-        return;
+  const booking = document.querySelector('.booking');
+  if (booking) {
+    const button = booking.querySelector('.booking__submit');
+    const status = booking.querySelector('.booking__status');
+    const fields = ['name', 'email', 'date', 'venue', 'message'];
+    const show = (message, isError, field) => {
+      status.textContent = message;
+      status.classList.toggle('is-error', isError);
+      fields.forEach((name) => booking.elements[name].removeAttribute('aria-invalid'));
+      if (field && booking.elements[field]) {
+        booking.elements[field].setAttribute('aria-invalid', 'true');
+        booking.elements[field].focus();
       }
-      nums.days.textContent = Math.floor(left / 86400);
-      nums.hours.textContent = pad(Math.floor(left / 3600) % 24);
-      nums.minutes.textContent = pad(Math.floor(left / 60) % 60);
-      nums.seconds.textContent = pad(left % 60);
-      clock.hidden = false;
     };
 
-    if (!Number.isNaN(release)) {
-      tick();
-      if (Date.now() < release) timer = setInterval(tick, 1000);
-    }
+    booking.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { name, email, message } = booking.elements;
+      if (!name.value.trim()) return show('Enter your name.', true, 'name');
+      if (!email.value.trim() || !email.checkValidity()) return show('Enter a valid email address.', true, 'email');
+      if (message.value.trim().length < 10) return show('Tell us a little about the show.', true, 'message');
+
+      const body = { website: booking.elements.website.value };
+      fields.forEach((field) => { body[field] = booking.elements[field].value; });
+      button.disabled = true;
+      show('Sending…', false);
+      try {
+        const res = await fetch(booking.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 429) throw new Error('Too many tries. Please wait a while and try again.');
+        if (!res.ok) {
+          show(data.message || "Couldn't send that just now. Please try again.", true, data.field);
+          return;
+        }
+        show(data.message || "Thanks, we got it. We'll be in touch.", false);
+        booking.reset();
+        window.umami?.track('booking-inquiry');
+      } catch (err) {
+        show(err instanceof TypeError ? "Couldn't reach the site. Check your connection and try again." : err.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
