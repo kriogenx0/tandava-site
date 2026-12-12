@@ -560,7 +560,6 @@ textarea.booking__input { min-height: 140px; resize: vertical; }
   color: var(--white);
 }
 .social a[href]:hover { text-decoration: underline; text-underline-offset: 6px; }
-.social a.is-pending { color: var(--dim); cursor: default; }
 
 .footer__fine {
   display: flex;

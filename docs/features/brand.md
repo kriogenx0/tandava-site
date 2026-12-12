@@ -37,6 +37,12 @@ How TANDAVA▼ looks on every page (`index.html`, `privacy.html`, `404.html`).
 
 ## Updating
 
+- `css/style.css` and `js/main.js` are revalidated on every load
+  (`Cache-Control: no-cache` in `deploy/nginx.conf`), and the pages load
+  them with `?v=`. Bump that `?v=` when either changes, so browsers holding
+  an older copy (once cached for a day) fetch the new one. A stale
+  stylesheet on 2026-12-12 showed the new listen buttons unstyled on iPhone;
+  their SVGs also carry `width`/`height` so they stay small without CSS.
 - Images and icons are cached by browsers for a week and their filenames
   aren't fingerprinted, so when one is replaced, bump the `?v=` on its
   references (cover images, favicons, apple-touch icon, manifest icons) so
