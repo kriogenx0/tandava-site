@@ -7,8 +7,8 @@ streaming service, so people find the one they use at a glance.
 
 - **Hero:** "What We've Become · Out now", then three buttons: Listen on
   Bandcamp, Listen on Spotify and Listen on Apple Music. Each shows the
-  platform's own logo in its brand colour (Bandcamp aqua `#1da0c3`, Spotify
-  green `#1ed760`, Apple Music red `#fa243c`) on the site's dark button.
+  platform's own logo in the site's off-white (monochrome, at Alex's ask) on
+  the site's dark button.
   Side by side on wide screens, stacked on phones.
 - **News post:** "Listen to the album" jumps to the full-album player in
   `#music` (see [bandcamp_player.md](bandcamp_player.md)).

@@ -259,8 +259,8 @@ ol, ul { padding: 0; list-style: none; }
 }
 
 /* ── Listen buttons ──
-   One button per platform with its own logo in the platform's colour, so
-   people find the service they use at a glance. */
+   One button per platform with its own logo, in the site's off-white like
+   every other icon, so people find the service they use at a glance. */
 .hero__release {
   margin-top: clamp(36px, 6vh, 56px);
   font: 500 11px/1.6 var(--display);
@@ -293,10 +293,7 @@ ol, ul { padding: 0; list-style: none; }
   transition: border-color 0.2s, background 0.2s;
 }
 .listen__btn:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.06); }
-.listen__btn svg { width: 28px; height: 28px; flex: none; fill: var(--brand); }
-.listen__btn--bandcamp { --brand: #1da0c3; }
-.listen__btn--spotify { --brand: #1ed760; }
-.listen__btn--apple { --brand: #fa243c; }
+.listen__btn svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
 .listen__text { display: flex; flex-direction: column; gap: 5px; }
 .listen__text small {
   font: 500 9px/1 var(--display);
