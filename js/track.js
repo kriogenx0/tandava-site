@@ -1,20 +1,31 @@
-/* Link click tracking.
-   One delegated listener sends a Umami `link-click` event for every link
-   clicked on the page, so links added later are tracked without tagging
-   each one. Event data: `url` (where it goes), `label` (its text or
-   aria-label), `kind` (anchor, internal, outbound or email) and `section`
-   (the id of the section it sits in, or header/nav/footer).
+/* Link click tracking, with one delegated listener so links added later are
+   covered without tagging each one.
 
-   Links that already carry their own `data-umami-event` (the pre-order
-   buttons) are skipped here: Umami sends those itself, and the weekly
-   report counts them by name.
+   Umami: every link click sends a `link-click` event with `url` (where it
+   goes), `label` (its text, aria-label or image alt), `kind` (anchor,
+   internal, outbound or email) and `section` (the id of the section it sits
+   in, or header/nav/footer). Links that carry their own `data-umami-event`
+   (the listen buttons, the press kit) are skipped here: Umami sends those
+   itself, and the weekly report counts them by name. Umami sends with fetch
+   keepalive, so the event still goes out when the click navigates away.
 
-   Umami sends with fetch keepalive, so the event still goes out when the
-   click navigates away. When the Umami script is blocked or the page isn't
-   served from tandavacult.com, `umami.track` is missing or sends nothing. */
+   Iron Young: links inside an element with `data-ironyoung-click="<target>"`
+   (the listen buttons and the footer social links) are also counted as band
+   page clicks for the band set in this script tag's `data-ironyoung-artist`,
+   so they show in Iron Young's Band Manager analytics. Only on the hosts in
+   `data-domains`, like Umami, so local and preview copies don't count.
+   The request is a form-encoded beacon: a simple cross-origin POST that
+   needs no CORS preflight (Iron Young's API answers no OPTIONS) and outlives
+   the page. */
 
 (() => {
   'use strict';
+
+  const config = document.currentScript ? document.currentScript.dataset : {};
+  const domains = (config.domains || '').split(',').map((d) => d.trim()).filter(Boolean);
+  const ironYoung = config.ironyoungApi && config.ironyoungArtist && domains.includes(location.hostname)
+    ? { url: `${config.ironyoungApi}artist_page_clicks`, artist: config.ironyoungArtist }
+    : null;
 
   const kindOf = (link) => {
     const url = new URL(link.href, location.href);
@@ -37,20 +48,31 @@
     .slice(0, 100)
     .trim();
 
+  const trackUmami = (link) => {
+    if (link.hasAttribute('data-umami-event')) return;
+    if (!window.umami || typeof window.umami.track !== 'function') return;
+    window.umami.track('link-click', {
+      url: link.href.slice(0, 500),
+      label: labelOf(link),
+      kind: kindOf(link),
+      section: sectionOf(link),
+    });
+  };
+
+  const trackIronYoung = (link) => {
+    const group = ironYoung && link.closest('[data-ironyoung-click]');
+    if (!group || typeof navigator.sendBeacon !== 'function') return;
+    navigator.sendBeacon(ironYoung.url, new URLSearchParams({
+      artist_slug: ironYoung.artist,
+      target: group.dataset.ironyoungClick,
+    }));
+  };
+
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
-    if (!link || link.hasAttribute('data-umami-event')) return;
-    if (!window.umami || typeof window.umami.track !== 'function') return;
-
-    try {
-      window.umami.track('link-click', {
-        url: link.href.slice(0, 500),
-        label: labelOf(link),
-        kind: kindOf(link),
-        section: sectionOf(link),
-      });
-    } catch (_error) {
-      // Counting a click must never get in the way of the link working.
-    }
+    if (!link) return;
+    // Counting a click must never get in the way of the link working.
+    try { trackUmami(link); } catch (_error) { /* not worth surfacing */ }
+    try { trackIronYoung(link); } catch (_error) { /* not worth surfacing */ }
   }, true);
 })();

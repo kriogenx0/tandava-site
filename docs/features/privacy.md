@@ -14,7 +14,9 @@ page footer links to it, and so do the privacy and 404 pages.
   [newsletter.md](newsletter.md)). `/privacy#newsletter` is linked under the
   form.
 - Visits are counted with the self-hosted, cookie-free Umami (see
-  [analytics.md](analytics.md)), including clicks on the listen and press kit buttons.
+  [analytics.md](analytics.md)), including which links are clicked.
+- Clicks on the listen buttons and social links are also counted by Iron
+  Young: a click, the browser type and a one-way visitor hash, no IP.
 - Booking inquiries (`/privacy#booking`) are emailed to the band through
   Resend and not stored by the site (see [booking.md](booking.md)).
 - The server keeps short-lived request logs, including IP addresses.
